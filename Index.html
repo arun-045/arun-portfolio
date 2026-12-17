@@ -1,0 +1,476 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arun | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#080817;
+  --panel:#14142b;
+  --cyan:#39eaff;
+  --purple:#a477ff;
+  --pink:#ff4fc8;
+  --white:#f7f5ff;
+  --muted:#aaa9c5;
+}
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{
+  font-family:'Space Grotesk',sans-serif;
+  background:var(--bg);
+  color:var(--white);
+  overflow-x:hidden;
+}
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  background:
+  radial-gradient(circle at 80% 15%,#46227a55,transparent 35%),
+  radial-gradient(circle at 10% 70%,#006d8850,transparent 35%),
+  linear-gradient(135deg,#080817,#101025,#080817);
+}
+#particles{position:fixed;inset:0;z-index:-1;pointer-events:none}
+header{
+  position:sticky;top:0;z-index:10;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:20px 7%;
+  background:#09091add;
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid #ffffff12;
+}
+.logo{font:800 25px Orbitron;color:white}
+.logo span{color:var(--cyan)}
+nav{display:flex;gap:22px}
+nav a{color:#ccc;text-decoration:none;font-size:13px;transition:.3s}
+nav a:hover{color:var(--cyan)}
+section{padding:85px 8%}
+.hero{
+  min-height:650px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:30px;
+}
+.tag{
+  color:var(--cyan);
+  letter-spacing:4px;
+  font-size:12px;
+}
+h1{
+  font:800 clamp(65px,10vw,120px)/1 Orbitron;
+  margin:25px 0;
+  letter-spacing:-5px;
+}
+.gradient{
+  background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.role{font-size:23px;margin-bottom:18px}
+.role span{color:var(--pink)}
+.hero p,.about p{
+  color:var(--muted);
+  line-height:1.9;
+  max-width:520px;
+  font-size:15px;
+}
+.buttons{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.btn{
+  padding:14px 22px;
+  border-radius:10px;
+  text-decoration:none;
+  font-weight:700;
+  font-size:13px;
+  transition:.3s;
+  display:inline-block;
+}
+.primary{
+  color:#080817;
+  background:linear-gradient(100deg,var(--cyan),var(--purple));
+  box-shadow:0 0 25px #39eaff35;
+}
+.secondary{border:1px solid var(--pink);color:white}
+.btn:hover{transform:translateY(-5px);box-shadow:0 0 25px #a477ff66}
+.social{display:flex;gap:12px;margin-top:27px}
+.social a{
+  color:var(--cyan);
+  border:1px solid #39eaff55;
+  border-radius:10px;
+  padding:10px 15px;
+  text-decoration:none;
+  font-size:12px;
+}
+.social a:hover{background:#39eaff22}
+
+/* 3D LAPTOP */
+.laptop-area{
+  height:430px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  perspective:1000px;
+}
+.laptop{
+  width:min(430px,90%);
+  position:relative;
+  transform:rotateY(-13deg) rotateX(7deg);
+  animation:float 5s ease-in-out infinite;
+  filter:drop-shadow(0 20px 35px #8b4dff44);
+}
+.screen{
+  height:260px;
+  border:8px solid #39394d;
+  border-bottom:12px solid #242438;
+  border-radius:17px 17px 5px 5px;
+  background:linear-gradient(145deg,#101025,#080812);
+  padding:18px;
+  box-shadow:0 0 30px #a477ff33,inset 0 0 20px #39eaff12;
+  overflow:hidden;
+}
+.screen-top{
+  display:flex;gap:6px;margin-bottom:20px;
+}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--pink)}
+.dot:nth-child(2){background:#a477ff}
+.dot:nth-child(3){background:var(--cyan)}
+.code{font:12px/2 monospace;color:#b7b6d8}
+.code .blue{color:var(--cyan)}
+.code .pink{color:var(--pink)}
+.code .purple{color:var(--purple)}
+.laptop-base{
+  height:16px;
+  background:linear-gradient(90deg,#41415a,#b0b0c8,#34344b);
+  border-radius:2px 2px 15px 15px;
+  transform:perspective(150px) rotateX(12deg);
+}
+.laptop-base:after{
+  content:"";
+  display:block;
+  width:75px;height:5px;
+  background:#25253a;
+  margin:auto;border-radius:0 0 8px 8px;
+}
+.glow-floor{
+  position:absolute;bottom:50px;
+  width:80%;height:30px;
+  background:var(--purple);
+  filter:blur(45px);opacity:.35;
+}
+.float-label{
+  position:absolute;
+  padding:10px 14px;
+  border:1px solid #a477ff66;
+  background:#15152acc;
+  border-radius:10px;
+  color:var(--cyan);
+  font-size:12px;
+  animation:float 4s infinite;
+}
+.label1{top:55px;right:0}
+.label2{bottom:65px;left:0}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-15px)}
+}
+.heading{
+  font:700 clamp(30px,5vw,45px) Orbitron;
+  margin:15px 0 35px;
+}
+.heading span{color:var(--pink)}
+.section-tag{color:var(--cyan);letter-spacing:4px;font-size:11px}
+.about-box,.card,.project,.education{
+  background:linear-gradient(145deg,#ffffff0d,#a477ff08);
+  border:1px solid #a477ff30;
+  border-radius:17px;
+  padding:25px;
+  transition:.3s;
+}
+.about-box:hover,.card:hover,.project:hover{
+  transform:translateY(-7px);
+  border-color:var(--cyan);
+  box-shadow:0 15px 35px #0005;
+}
+.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:25px}
+.about-box p{margin:12px 0}
+.about-box strong{color:var(--cyan)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card h3{color:var(--cyan);margin-bottom:12px}
+.card p,.project p,.education p{
+  color:var(--muted);font-size:13px;line-height:1.8;
+}
+.card .symbol{font-size:25px;color:var(--pink);margin-bottom:12px}
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.project small{color:var(--cyan);letter-spacing:3px}
+.project h3{font-size:20px;margin:15px 0}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.pills span{
+  border:1px solid #a477ff55;
+  color:var(--pink);
+  border-radius:20px;padding:6px 12px;font-size:11px;
+}
+.education{border-left:3px solid var(--pink)}
+.education h3{margin-bottom:10px}
+.contact{text-align:center}
+.contact p{color:var(--muted);margin-bottom:25px}
+.contact-links{
+  display:flex;justify-content:center;gap:15px;flex-wrap:wrap;
+}
+footer{
+  border-top:1px solid #ffffff15;
+  padding:25px;text-align:center;
+  color:var(--muted);font-size:12px;
+}
+.reveal{opacity:0;transform:translateY(35px);transition:all .8s}
+.reveal.show{opacity:1;transform:translateY(0)}
+@media(max-width:800px){
+  header{padding:18px 5%}
+  nav{gap:10px}
+  nav a{font-size:10px}
+  .hero{grid-template-columns:1fr;text-align:center;padding-top:65px}
+  .hero p{margin:auto}
+  .buttons,.social{justify-content:center}
+  .laptop-area{height:350px}
+  .about-grid{grid-template-columns:1fr}
+  .cards{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:520px){
+  header{flex-wrap:wrap;gap:12px}
+  nav{width:100%;justify-content:center;flex-wrap:wrap}
+  section{padding:65px 6%}
+  h1{font-size:65px}
+  .role{font-size:19px}
+  .cards,.projects{grid-template-columns:1fr}
+  .laptop-area{height:300px}
+  .screen{height:210px}
+  .code{font-size:10px}
+}
+</style>
+</head>
+
+<body>
+<canvas id="particles"></canvas>
+
+<header>
+  <a class="logo" href="#home">ARUN<span>.</span></a>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="reveal">
+    <div class="tag">WELCOME TO MY PORTFOLIO</div>
+    <h1>ARUN<span class="gradient">.</span></h1>
+    <div class="role"><span id="typing">Computer Science Graduate</span></div>
+    <p>
+      I'm Arun, a Computer Science graduate passionate about technology,
+      programming and building creative digital experiences.
+      I enjoy learning new technologies and turning ideas into useful projects.
+    </p>
+    <div class="buttons">
+      <a class="btn primary" href="#projects">EXPLORE PROJECTS ↗</a>
+      <a class="btn secondary" href="resume.pdf" download>DOWNLOAD RESUME ↓</a>
+    </div>
+    <div class="social">
+      <a href="https://github.com/arun-045" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="mailto:av2512144@gmail.com">Email ✉</a>
+    </div>
+  </div>
+
+  <div class="laptop-area reveal">
+    <div class="glow-floor"></div>
+    <div class="laptop">
+      <div class="screen">
+        <div class="screen-top">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        </div>
+        <div class="code">
+          <div><span class="pink">const</span> developer = {</div>
+          <div>&nbsp;&nbsp;name: <span class="blue">'Arun'</span>,</div>
+          <div>&nbsp;&nbsp;degree: <span class="blue">'BSc Computer Science'</span>,</div>
+          <div>&nbsp;&nbsp;skills: [</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="purple">'Python'</span>, <span class="purple">'Java'</span>,</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="purple">'HTML'</span>, <span class="purple">'CSS'</span></div>
+          <div>&nbsp;&nbsp;],</div>
+          <div>&nbsp;&nbsp;dream: <span class="blue">'Build the future'</span></div>
+          <div>};</div>
+          <div><span class="pink">console</span>.log(developer);</div>
+        </div>
+      </div>
+      <div class="laptop-base"></div>
+    </div>
+    <div class="float-label label1">✦ WEB DEVELOPER</div>
+    <div class="float-label label2">⌘ CODE • CREATE • LEARN</div>
+  </div>
+</section>
+
+<section id="about" class="reveal">
+  <div class="section-tag">01 / ABOUT ME</div>
+  <h2 class="heading">WHO <span>AM I?</span></h2>
+  <div class="about-grid">
+    <div class="about-box">
+      <p>
+        I'm Arun, a BSc Computer Science graduate from SIVET College, Chennai.
+        I'm interested in software development, web technologies and programming.
+        I enjoy exploring new tools and creating practical applications.
+      </p>
+    </div>
+    <div class="about-box">
+      <p><strong>Name:</strong> Arun</p>
+      <p><strong>Qualification:</strong> BSc Computer Science</p>
+      <p><strong>College:</strong> SIVET College</p>
+      <p><strong>Location:</strong> Chennai, Tamil Nadu</p>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="reveal">
+  <div class="section-tag">02 / MY TOOLKIT</div>
+  <h2 class="heading">MY <span>SKILLS</span></h2>
+  <div class="cards">
+    <div class="card"><div class="symbol">⌘</div><h3>HTML</h3><p>Creating structured web pages.</p></div>
+    <div class="card"><div class="symbol">✧</div><h3>CSS</h3><p>Designing responsive and attractive layouts.</p></div>
+    <div class="card"><div class="symbol">Py</div><h3>Python</h3><p>Programming and application development.</p></div>
+    <div class="card"><div class="symbol">☕</div><h3>Java</h3><p>Object-oriented programming fundamentals.</p></div>
+    <div class="card"><div class="symbol">▤</div><h3>SQL</h3><p>Database concepts and queries.</p></div>
+    <div class="card"><div class="symbol">⚙</div><h3>ASP.NET</h3><p>Learning web application development.</p></div>
+  </div>
+</section>
+
+<section id="projects" class="reveal">
+  <div class="section-tag">03 / MY WORK</div>
+  <h2 class="heading">FEATURED <span>PROJECTS</span></h2>
+  <div class="projects">
+    <div class="project">
+      <small>PROJECT 01</small>
+      <h3>Student Attendance Management System</h3>
+      <p>A web application for managing student details and attendance records.</p>
+      <div class="pills"><span>Python</span><span>Flask</span><span>SQL</span></div>
+    </div>
+    <div class="project">
+      <small>PROJECT 02</small>
+      <h3>Personal Portfolio Website</h3>
+      <p>A responsive website to showcase my skills, education and projects.</p>
+      <div class="pills"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="education" class="reveal">
+  <div class="section-tag">04 / EDUCATION</div>
+  <h2 class="heading">MY <span>EDUCATION</span></h2>
+  <div class="education">
+    <h3>Bachelor of Science in Computer Science</h3>
+    <p>SIVET College, Chennai</p>
+    <p>Graduate</p>
+  </div>
+</section>
+
+<section id="contact" class="contact reveal">
+  <div class="section-tag">05 / GET IN TOUCH</div>
+  <h2 class="heading">LET'S <span>CONNECT</span></h2>
+  <p>Have an opportunity or idea? Feel free to contact me.</p>
+  <div class="contact-links">
+    <a class="btn primary" href="mailto:av2512144@gmail.com">SEND EMAIL ↗</a>
+    <a class="btn secondary" href="https://github.com/arun-045" target="_blank" rel="noopener">VISIT GITHUB ↗</a>
+  </div>
+  <p style="margin-top:25px">av2512144@gmail.com</p>
+</section>
+</main>
+
+<footer>
+  © 2026 ARUN. All Rights Reserved.
+</footer>
+
+<script>
+const words=[
+  "Computer Science Graduate",
+  "Web Developer",
+  "Python Programmer",
+  "Tech Enthusiast"
+];
+let wordIndex=0;
+let charIndex=0;
+let deleting=false;
+const typing=document.getElementById("typing");
+
+function typeEffect(){
+  const word=words[wordIndex];
+  typing.textContent=word.substring(0,charIndex);
+
+  if(!deleting && charIndex<word.length){
+    charIndex++;
+    setTimeout(typeEffect,85);
+  }else if(deleting && charIndex>0){
+    charIndex--;
+    setTimeout(typeEffect,40);
+  }else{
+    deleting=!deleting;
+    if(!deleting){
+      wordIndex=(wordIndex+1)%words.length;
+    }
+    setTimeout(typeEffect,900);
+  }
+}
+typeEffect();
+
+/* Scroll reveal */
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("show");
+    }
+  });
+},{threshold:.12});
+
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+/* Animated background particles */
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+let particles=[];
+
+function resize(){
+  canvas.width=window.innerWidth;
+  canvas.height=window.innerHeight;
+  particles=Array.from({length:55},()=>({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    size:Math.random()*2+0.5,
+    speed:Math.random()*0.5+0.15
+  }));
+}
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles.forEach(p=>{
+    p.y-=p.speed;
+    if(p.y<0){
+      p.y=canvas.height;
+      p.x=Math.random()*canvas.width;
+    }
+    ctx.fillStyle="rgba(110,190,255,0.65)";
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+    ctx.fill();
+  });
+  requestAnimationFrame(animate);
+}
+window.addEventListener("resize",resize);
+resize();
+animate();
+</script>
+</body>
+</html>
